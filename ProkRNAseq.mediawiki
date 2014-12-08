@@ -25,3 +25,11 @@ for SAM in $(ls *sam)
 do
   $SAM2BEST $SAM
 done</pre>
+
+== Make t_base_log ==
+<pre>TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
+
+for SAM in $(ls *sam*best)
+do
+  $TLOG $SAM
+done</pre>
