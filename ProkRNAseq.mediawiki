@@ -3,16 +3,26 @@
 <pre> BWA="$HOME/src.HTseq/bwa/0.7.10/bwa"
 SAM2HIT="$HOME/git/HTseq-toolbox/sam/sam-to-sam_hit.py"
 
+THREADS=12
+
 DB="$WORK/PSEAE.db/bwadb/PSEAE_PA14_genome"
 DBNAME=$(basename $DB)
 DBNAME=${DBNAME/.fa/}
 
-for FQ in $(ls ../fastq.tx/*PSEABtx_H2O*fastq)
+for FQ in $(ls ../fastq.tx/*fastq)
 do
   SAM=$(basename $FQ)
   SAM=${SAM/.called.fastq/_called}
   SAM=$SAM"."$DBNAME".bwa_mem.sam"
 
-  $BWA mem $DB $FQ > $SAM
+  $BWA mem -t $THREADS $DB $FQ > $SAM
   #$SAM2HIT $SAM
+done</pre>
+
+== Filter best hits ==
+<pre>SAM2BEST="$HOME/git/HTseq-toolbox/sam/unpaired_sam-to-sam_best.py"
+
+for SAM in $(ls *sam)
+do
+  $SAM2BEST $SAM
 done</pre>
