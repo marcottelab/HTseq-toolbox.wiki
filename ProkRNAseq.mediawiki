@@ -15,13 +15,13 @@ do
   SAM=$SAM"."$DBNAME".bwa_mem.sam"
 
   $BWA mem -t $THREADS $DB $FQ > $SAM
-  #$SAM2HIT $SAM
+  $SAM2HIT $SAM
 done</pre>
 
 == Filter best hits ==
 <pre>SAM2BEST="$HOME/git/HTseq-toolbox/sam/unpaired_sam-to-sam_best.py"
 
-for SAM in $(ls *sam)
+for SAM in $(ls *sam_hit)
 do
   $SAM2BEST $SAM
 done</pre>
@@ -29,7 +29,7 @@ done</pre>
 == Make t_base_log ==
 <pre>TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
 
-for SAM in $(ls *sam*best)
+for SAM in $(ls *sam_hit_best)
 do
   $TLOG $SAM
 done</pre>
