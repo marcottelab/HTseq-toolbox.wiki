@@ -1,5 +1,4 @@
-== Mapping with 'bwa mem' ==
-* Single-end
+== Mapping single-end reads with 'bwa mem' ==
 <pre> BWA="$HOME/src.HTseq/bwa/0.7.10/bwa"
 SAM2HIT="$HOME/git/HTseq-toolbox/sam/sam-to-sam_hit.py"
 
