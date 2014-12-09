@@ -35,7 +35,8 @@ done</pre>
 == Make t_base_log ==
 * https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-t_base_log.py
 
-<pre>TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
+<pre>
+TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
 
 for SAM in $(ls *sam_hit_best)
 do
@@ -43,7 +44,8 @@ do
 done</pre>
 
 * Output t_base_log file format
-<pre>Target	Pos	Count+	Count-	Quadruple	Border	A  T  G  C
+<pre>
+Target	Pos	Count+	Count-	Quadruple	Border	A  T  G  C
 #Target: PSEAE_PA14_NC_008463
 PSEAE_PA14|NC_008463	0	2	5	7	0	0  7  0  0
 PSEAE_PA14|NC_008463	1	2	5	7	0	0  7  0  0
