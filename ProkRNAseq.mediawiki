@@ -1,4 +1,6 @@
 == Mapping single-end reads with 'bwa mem' ==
+* https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-sam_hit.py
+
 <pre> BWA="$HOME/src.HTseq/bwa/0.7.10/bwa"
 SAM2HIT="$HOME/git/HTseq-toolbox/sam/sam-to-sam_hit.py"
 
@@ -19,6 +21,8 @@ do
 done</pre>
 
 == Filter best hits ==
+* https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/unpaired_sam-to-sam_best.py
+
 <pre>SAM2BEST="$HOME/git/HTseq-toolbox/sam/unpaired_sam-to-sam_best.py"
 
 for SAM in $(ls *sam_hit)
@@ -27,6 +31,8 @@ do
 done</pre>
 
 == Make t_base_log ==
+* https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-t_base_log.py
+
 <pre>TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
 
 for SAM in $(ls *sam_hit_best)
