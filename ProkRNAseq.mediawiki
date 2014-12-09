@@ -2,6 +2,7 @@
 * https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-sam_hit.py
 
 <pre> 
+#!/bin/bash
 BWA="$HOME/src.HTseq/bwa/0.7.10/bwa"
 SAM2HIT="$HOME/git/HTseq-toolbox/sam/sam-to-sam_hit.py"
 
@@ -25,6 +26,7 @@ done</pre>
 * https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/unpaired_sam-to-sam_best.py
 
 <pre>
+#!/bin/bash
 SAM2BEST="$HOME/git/HTseq-toolbox/sam/unpaired_sam-to-sam_best.py"
 
 for SAM in $(ls *sam_hit)
@@ -36,6 +38,7 @@ done</pre>
 * https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-t_base_log.py
 
 <pre>
+#!/bin/bash
 TLOG="$HOME/git/HTseq-toolbox/sam/sam-to-t_base_log.py"
 
 for SAM in $(ls *sam_hit_best)
@@ -52,3 +55,17 @@ PSEAE_PA14|NC_008463	1	2	5	7	0	0  7  0  0
 PSEAE_PA14|NC_008463	2	2	5	7	0	0  7  0  0</pre>
 
 == Calculate gene_tpm with t_base_log and GFF ==
+* https://github.com/marcottelab/HTseq-toolbox/blob/master/align/t_base_log%2Bgff-to-gene_tpm.py
+
+<pre>
+#!/bin/bash
+GENE_TPM="$HOME/git/HTseq-toolbox/align/t_base_log+gff-to-gene_tpm.py"
+GFF = '/work/PSEAE_net/genome/PSEAE_PA14_genome.gff3.gz'
+
+for LOG in $(ls *log.gz)
+do
+  OUT=${LOG/.t_base_log.gz/}".gene_tpm"
+  echo $OUT
+  $GENE_TPM $LOG $GFF > $OUT
+done
+</pre>
