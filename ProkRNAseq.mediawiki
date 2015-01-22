@@ -23,11 +23,11 @@ do
 done</pre>
 
 == Filter best hits ==
-* https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/unpaired_sam-to-sam_best.py
+* https://github.com/marcottelab/HTseq-toolbox/blob/master/sam/sam-to-sam_best.py
 
 <pre>
 #!/bin/bash
-SAM2BEST="$HOME/git/HTseq-toolbox/sam/unpaired_sam-to-sam_best.py"
+SAM2BEST="$HOME/git/HTseq-toolbox/sam/sam-to-sam_best.py"
 
 for SAM in $(ls *sam_hit)
 do
